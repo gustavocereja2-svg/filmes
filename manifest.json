@@ -1,0 +1,22 @@
+{
+  "name": "Streaming de Filmes",
+  "short_name": "Streaming",
+  "start_url": "index.html",
+  "display": "standalone",
+  "background_color": "#fff0e1",
+  "theme_color": "#b50000",
+  "icons": [
+    {
+      "src": "./img/logo.png",
+      "sizes": "192x192",
+      "purpose": "any maskable",
+      "type": "image/png"
+    },
+    {
+      "src": "./img/logo.png",
+      "sizes": "512x512",
+      "purpose": "any maskable",
+      "type": "image/png"
+    }
+  ]
+}

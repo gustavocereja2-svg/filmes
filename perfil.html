@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perfil - Meu Streaming</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-theme">
+    <div class="profile-container">
+        <nav class="profile-sidebar">
+            <button class="sidebar-button" onclick="showSection('dados')">👤 Meus Dados</button>
+            <button class="sidebar-button" onclick="showSection('favoritos')">❤️ Minha Lista</button>
+            <button class="sidebar-button" onclick="showSection('avatar')">🖼️ Mudar Avatar</button>
+            <button class="sidebar-button back-button" onclick="window.location.href='index.html'">← Voltar</button>
+        </nav>
+
+        <main class="profile-content">
+            <section id="dados" class="profile-section active">
+                <h2>Dados Pessoais</h2>
+                <img id="foto-perfil" class="avatar-preview" src="" alt="Avatar">
+                <form id="form-perfil" class="profile-form">
+                    <input type="text" id="nome-input" placeholder="Seu nome">
+                    <input type="color" id="cor-input">
+                    <button type="submit">Salvar Alterações</button>
+                </form>
+            </section>
+
+            <section id="favoritos" class="profile-section">
+                <h2>Meus Filmes Favoritos</h2>
+                <div id="grid-favoritos" class="movie-list" style="flex-wrap: wrap;"></div>
+            </section>
+
+            <section id="avatar" class="profile-section">
+                <h2>Escolha um Avatar</h2>
+                <div class="avatar-grid" id="avatar-selector"></div>
+            </section>
+        </main>
+    </div>
+    <script type="module" src="perfil-logic.js"></script>
+</body>
+</html>

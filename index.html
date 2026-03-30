@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StreamApp - Premium</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main id="main-content"></main>
+
+    <div id="modal-detalhes" class="modal">
+        <div class="modal-content" id="modal-body">
+            </div>
+    </div>
+
+    <nav class="bottom-nav">
+    <div class="nav-item active" data-screen="home">🏠</div>
+    <div class="nav-item" data-screen="busca">🔍</div>
+    <div class="nav-item" data-screen="favoritos">❤️</div>
+    <div class="nav-item" data-screen="perfil">
+        <div id="nav-avatar" class="nav-avatar-icon"></div>
+    </div>
+</nav>
+
+    <script type="module" src="script.js"></script>
+    <script>
+    if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('service-worker.js')
+    }
+</script>
+</body>
+</html>

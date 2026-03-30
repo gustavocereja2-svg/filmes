@@ -1,0 +1,261 @@
+:root {
+    --bg: #0f1014;
+    --card: #1a1c22;
+    --primary: #e50914;
+    --text: #ffffff;
+    --glass: rgba(26, 28, 34, 0.96);
+    /* VARIÁVEL PARA O SEU AVATAR MODIFICADO */
+    --user-avatar-url: url('img/default-avatar.png'); 
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+
+body { background-color: var(--bg); color: var(--text); overflow-x: hidden; padding-bottom: 100px; }
+
+/* CARROSSEL PRINCIPAL */
+.carousel-container {
+    width: 100%; height: 500px; position: relative; overflow: hidden;
+}
+.carousel-slide {
+    width: 100%; height: 100%; position: absolute; opacity: 0;
+    transition: opacity 0.8s ease; background-size: cover; background-position: center;
+    display: flex; align-items: flex-end; padding: 60px;
+    box-shadow: inset 0 -150px 100px var(--bg); cursor: pointer;
+}
+.carousel-slide.active { opacity: 1; z-index: 1; }
+.carousel-arrow {
+    position: absolute; top: 50%; transform: translateY(-50%);
+    background: rgba(0,0,0,0.5); color: white; border: none;
+    width: 50px; height: 50px; border-radius: 50%; font-size: 1.5rem;
+    cursor: pointer; z-index: 10; transition: 0.3s;
+}
+.carousel-arrow:hover { background: var(--primary); }
+.arrow-left { left: 20px; }
+.arrow-right { right: 20px; }
+
+.carousel-dots {
+    position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%);
+    display: flex; gap: 10px; z-index: 10;
+}
+.dot { width: 12px; height: 12px; background: rgba(255,255,255,0.3); border-radius: 50%; cursor: pointer; }
+.dot.active { background: white; width: 30px; border-radius: 10px; }
+
+/* LISTAGENS COM SETAS */
+.section-container { position: relative; padding: 0 50px; }
+.section-title { padding: 25px 0 10px; font-size: 1.3rem; font-weight: bold; }
+.movie-list {
+    display: flex; gap: 15px; overflow-x: auto; scroll-behavior: smooth;
+    scrollbar-width: none; padding: 10px 0;
+}
+.movie-card {
+    flex: 0 0 160px; border-radius: 12px; overflow: hidden; cursor: pointer;
+    transition: 0.3s; position: relative;
+}
+.movie-card:hover { transform: scale(1.05); }
+.movie-card img { width: 100%; height: 240px; object-fit: cover; }
+
+/* BUSCA ESTILIZADA */
+.search-header { padding: 20px; position: sticky; top: 0; background: var(--bg); z-index: 100; }
+.search-bar-wrapper {
+    background: #2a2d35; border-radius: 12px; display: flex; align-items: center; padding: 12px 20px;
+}
+.search-bar-wrapper input {
+    background: transparent; border: none; color: white; flex: 1; margin-left: 10px; font-size: 1rem;
+}
+.category-filters { display: flex; gap: 10px; overflow-x: auto; padding: 15px 0; scrollbar-width: none; }
+.cat-btn {
+    padding: 8px 20px; border-radius: 20px; border: none; background: #333;
+    color: white; white-space: nowrap; cursor: pointer;
+}
+.cat-btn.active { background: var(--primary); }
+
+/* MODAL PREMIUM */
+.modal {
+    display: none; 
+    position: fixed; 
+    inset: 0;
+    background: rgba(0, 0, 0, 0.9); 
+    z-index: 2000;
+    justify-content: center; 
+    align-items: center; 
+    padding: 20px;
+    backdrop-filter: blur(8px);
+}
+
+.modal-content {
+    background: #111;
+    width: 95%;
+    max-width: 1200px;
+    height: 85vh;
+    border-radius: 20px;
+    display: flex;
+    position: relative;
+    overflow: hidden;
+}
+
+.video-full {
+    width: 100%;
+    height: 100%;
+    background: #000;
+}
+
+.mini-banner {
+    width: 40%;
+    object-fit: cover;
+    display: block;
+}
+
+/* SETAS NAS LISTAS DE FILMES */
+.list-arrow {
+    position: absolute;
+    top: 55%;
+    transform: translateY(-50%);
+    background: rgba(0,0,0,0.7);
+    color: white;
+    border: none;
+    width: 40px;
+    height: 80px;
+    cursor: pointer;
+    z-index: 10;
+    font-size: 1.5rem;
+    transition: 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.list-arrow:hover { background: var(--primary); }
+.list-arrow.left { left: 0; border-radius: 0 10px 10px 0; }
+.list-arrow.right { right: 0; border-radius: 10px 0 0 10px; }
+
+/* MENU INFERIOR (PWA - Ocupando tudo) */
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: rgba(26, 28, 34, 0.98);
+    padding: 12px 0;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    backdrop-filter: blur(15px);
+    z-index: 9999;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    /* Ajuste para celulares com notch/barras de navegação */
+    padding-bottom: calc(12px + env(safe-area-inset-bottom));
+}
+
+.nav-item {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    font-size: 1.5rem;
+    transition: 0.3s;
+    color: #888;
+}
+
+.nav-item.active {
+    color: white;
+}
+
+/* Procure essa classe no seu style.css e deixe assim */
+.nav-avatar-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background-image: var(--user-avatar-url);
+    background-size: cover; /* Ou 'contain' se quiser que o boneco não corte */
+    background-position: center;
+    background-repeat: no-repeat;
+    border: 2px solid #555;
+    display: block;
+    /* Remova qualquer background-color fixo aqui para ele usar o do JS */
+}
+
+.nav-item.active .nav-avatar-icon {
+    border-color: var(--primary);
+    transform: scale(1.1);
+}
+
+/* CONTEÚDO DO MODAL */
+.modal-info {
+    padding: 50px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: linear-gradient(90deg, #181a21 0%, rgba(24, 26, 33, 0.8) 100%);
+}
+
+.modal-info h1 {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+    line-height: 1.1;
+}
+
+.modal-meta {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    margin-bottom: 20px;
+    color: #f1c40f;
+    font-weight: bold;
+}
+
+.modal-overview {
+    color: #bdc3c7;
+    line-height: 1.6;
+    margin-bottom: 30px;
+    font-size: 1rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 5;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* BOTÕES DO MODAL */
+.btn-row {
+    display: flex;
+    gap: 15px;
+}
+
+.modal-btn {
+    flex: 1;
+    padding: 16px 25px;
+    border-radius: 12px;
+    border: none;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: 0.3s;
+    font-size: 1rem;
+}
+
+.btn-watch { background: var(--primary); color: white; }
+.btn-fav-add { background: #2d3436; color: white; }
+.btn-fav-remove { background: #b2bec3; color: #2d3436; }
+
+.modal-btn:hover { transform: translateY(-3px); filter: brightness(1.2); }
+
+.close-modal {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    font-size: 2.5rem;
+    color: white;
+    cursor: pointer;
+    z-index: 10;
+    transition: 0.2s;
+}
+.close-modal:hover { color: var(--primary); }
+
+@media (max-width: 850px) {
+    .modal-content { flex-direction: column; height: auto; max-height: 95vh; }
+    .mini-banner { width: 100%; height: 250px; }
+    .modal-info { padding: 30px;}
+}

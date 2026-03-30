@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Login - StreamApp</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .login-screen { height: 100vh; display: flex; flex-direction: column; justify-content: center; padding: 40px; }
+        input { background: #2a2d37; border: none; padding: 15px; border-radius: 30px; color: white; margin-bottom: 15px; }
+        .btn-next { background: #3e4149; border: 2px solid #666; padding: 12px; border-radius: 30px; color: white; }
+    </style>
+</head>
+<body>
+    <div class="login-screen">
+        <h1 id="auth-title">Login</h1>
+        <input type="email" id="email" placeholder="E-mail ou número de Telefone">
+        <input type="password" id="senha" placeholder="Senha" class="hidden">
+        <button class="btn-next" id="btn-auth">Próximo</button>
+        <p id="toggle-auth" style="text-align:center; margin-top:20px; font-size:12px; color:grey">CRIAR CONTA</p>
+    </div>
+    
+    <script>
+        // Lógica simples para alternar entre login e cadastro e enviar para o /api/login no node
+        document.getElementById('btn-auth').onclick = async () => {
+            const email = document.getElementById('email').value;
+            // Aqui você faz o fetch para http://localhost:3000/api/login
+            // Se sucesso, salva no localStorage e redireciona para index.html
+        };
+    </script>
+</body>
+</html>
